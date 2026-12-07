@@ -1,0 +1,20 @@
+{
+  "name": "advent-of-code-2026",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "new:day": "node scripts/new-day.js",
+    "run:day": "node run.js",
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0"
+  }
+}

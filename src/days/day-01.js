@@ -9,7 +9,13 @@ export function solve(input) {
       frequency.set(num, (frequency.get(num) || 0) + 1);
     }
   }
-  const sortedFeq = Array.from(frequency.entries()).sort(([k1, v1], [k2, v2]) => v2 - v1);
-  
-  return Iterator.from(sortedFeq).take(3).reduce((acc, [num, freq]) => acc * num, 1);
+  const sortedMostFeq = Array.from(frequency.entries()).sort(([k1, v1], [k2, v2]) => v2 - v1);
+  const threeMostCommon = Iterator.from(sortedMostFeq).take(3).reduce((acc, [num, freq]) => acc * num, 1);
+  const sortedLeastFeq = Array.from(frequency.entries()).sort(([k1, v1], [k2, v2]) => v1- v2);
+  const threeLeastCommon = Iterator.from(sortedLeastFeq).take(3).reduce((acc, [num, freq]) => acc * num, 1);
+
+  return {
+    threeMostCommon,
+    threeLeastCommon
+  };
 }

@@ -26,5 +26,7 @@ test("day 1 example", () => {
 43
 76
   `
-  assert.equal(solve(exampleInput), 186276);
+  const {threeMostCommon, threeLeastCommon} = solve(exampleInput); 
+  assert.equal(threeMostCommon, 186276);
+  assert.equal(threeLeastCommon, 193050);
 });

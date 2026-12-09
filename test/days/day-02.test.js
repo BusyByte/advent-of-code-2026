@@ -9,20 +9,20 @@ test("distance vb", () => {
 
 
 test("day 2 example 1", () => {
-  assert.equal(solve("obbvb"), 16);
+  assert.equal(solve("rybryb"), 32);
 });
 
 
 test("day 2 example 2", () => {
-  assert.equal(solve("roygbv"), 11);
+  assert.equal(solve("vrvbvg"), 33);
 });
 
 
 test("day 2 example 3", () => {
-  assert.equal(solve("vbgyor"), 30);
+  assert.equal(solve("groovyyoyo"), 55);
 });
 
 
 test("day 2 example 4", () => {
-  assert.equal(solve("vvvvvv"), 35);
+  assert.equal(solve("roygbvroygbvroygbv"), 103);
 });

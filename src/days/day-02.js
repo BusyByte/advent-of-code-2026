@@ -14,13 +14,31 @@ function distance(a, b) {
 }
 
 function solve(rawProgram) {
-  const program = rawProgram.trim();
+  var program = rawProgram.trim();
   const pogramLength = program.length;
   var currentPos = 0;
   for(let i = 0; i < pogramLength; i++) {
-    const targetWaypoint = program[i];
+    var targetWaypoint = program[i];
     const currentIndex = currentPos % waypointsLength;
-    const stepDistance = distance(waypoints[currentIndex], targetWaypoint);
+    const currentWaypoint = waypoints[currentIndex]
+    var stepDistance = distance(currentWaypoint, targetWaypoint);
+    const candidates = [...new Set(program.substring(i))];
+    const candidateEvaluation = candidates.map(candidate => ({candidate, distance: distance(currentWaypoint, candidate)}));
+    const bestCandidate = candidateEvaluation.reduce((best, current) => current.distance > best.distance ? current : best, {distance: -1});
+    if(bestCandidate.distance > stepDistance) {
+      
+      const candidateIndex = program.indexOf(bestCandidate.candidate, i);
+      const programArray = [...program];
+
+      programArray[candidateIndex] = targetWaypoint;
+      programArray[i] = bestCandidate.candidate;
+
+      program = programArray.join('');
+
+      stepDistance = bestCandidate.distance;
+      targetWaypoint = bestCandidate.candidate;
+    }
+    
     currentPos += stepDistance;
   }
 
